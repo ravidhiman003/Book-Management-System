@@ -45,20 +45,20 @@ book-system/
 
 ## ⚙️ Installation Steps
 
-### 1. Project Clone karo
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/ravidhiman003/Book-Management-System.git
 cd Book-Management-System
 ```
 
-### 2. Dependencies install karo
+### 2. Install Dependencies
 
 ```bash
 composer install
 ```
 
-### 3. Environment file banao
+### 3. Create Environment File
 
 ```bash
 cp .env.example .env
@@ -69,13 +69,13 @@ php artisan key:generate
 
 ## 🗄️ Database Setup
 
-### 1. MySQL mein database banao
+### 1. Create a MySQL Database
 
 ```sql
 CREATE DATABASE book_system CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-### 2. `.env` file mein database configure karo
+### 2. Configure Database in `.env`
 
 ```env
 DB_CONNECTION=mysql
@@ -86,13 +86,13 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-### 3. Migrations run karo (tables banenge)
+### 3. Run Migrations
 
 ```bash
 php artisan migrate
 ```
 
-### 4. Storage link banao (cover images ke liye)
+### 4. Create Storage Link (for cover images)
 
 ```bash
 php artisan storage:link
@@ -102,27 +102,27 @@ php artisan storage:link
 
 ## 🔐 JWT Setup
 
-### 1. JWT package install karo
+### 1. Install JWT Package
 
 ```bash
 composer require php-open-source-saver/jwt-auth
 ```
 
-### 2. JWT config publish karo
+### 2. Publish JWT Config
 
 ```bash
 php artisan vendor:publish --provider="PHPOpenSourceSaver\JWTAuth\Providers\LaravelServiceProvider"
 ```
 
-### 3. JWT secret key generate karo
+### 3. Generate JWT Secret Key
 
 ```bash
 php artisan jwt:secret
 ```
 
-Yeh command `.env` file mein automatically `JWT_SECRET` add kar deta hai.
+This command automatically adds `JWT_SECRET` to your `.env` file.
 
-### 4. `config/auth.php` mein API guard set karo
+### 4. Add API Guard in `config/auth.php`
 
 ```php
 'guards' => [
@@ -135,24 +135,26 @@ Yeh command `.env` file mein automatically `JWT_SECRET` add kar deta hai.
 
 ---
 
-## 🚀 Server Start karo
+## 🚀 Start the Server
 
 ```bash
 php artisan serve
 ```
 
-App available hogi: **http://127.0.0.1:8000**
+Application will be available at: **http://127.0.0.1:8000**
 
 ---
 
 ## 📡 API Documentation
 
 ### Base URL
+
 ```
 http://127.0.0.1:8000/api
 ```
 
-### Authentication Header (Protected routes ke liye)
+### Authentication Header (for protected routes)
+
 ```
 Authorization: Bearer <your_jwt_token>
 ```
@@ -161,7 +163,7 @@ Authorization: Bearer <your_jwt_token>
 
 ### 🔑 Auth Endpoints
 
-#### 1. Register — Naya user banao
+#### 1. Register — Create a new user
 
 ```
 POST /api/auth/register
@@ -170,8 +172,8 @@ POST /api/auth/register
 **Request Body (JSON):**
 ```json
 {
-    "name": "Ravi Dhiman",
-    "email": "ravi@example.com",
+    "name": "John Doe",
+    "email": "john@example.com",
     "password": "password123"
 }
 ```
@@ -183,15 +185,15 @@ POST /api/auth/register
     "message": "User registered successfully.",
     "user": {
         "id": 1,
-        "name": "Ravi Dhiman",
-        "email": "ravi@example.com"
+        "name": "John Doe",
+        "email": "john@example.com"
     }
 }
 ```
 
 ---
 
-#### 2. Login — Token prapt karo
+#### 2. Login — Get JWT Token
 
 ```
 POST /api/auth/login
@@ -200,7 +202,7 @@ POST /api/auth/login
 **Request Body (JSON):**
 ```json
 {
-    "email": "ravi@example.com",
+    "email": "john@example.com",
     "password": "password123"
 }
 ```
@@ -214,15 +216,15 @@ POST /api/auth/login
     "expires_in": 3600,
     "user": {
         "id": 1,
-        "name": "Ravi Dhiman",
-        "email": "ravi@example.com"
+        "name": "John Doe",
+        "email": "john@example.com"
     }
 }
 ```
 
 ---
 
-#### 3. Profile — Apni info dekho 🔒
+#### 3. Profile — Get logged-in user info 🔒
 
 ```
 GET /api/auth/profile
@@ -239,8 +241,8 @@ Authorization: Bearer <token>
     "success": true,
     "user": {
         "id": 1,
-        "name": "Ravi Dhiman",
-        "email": "ravi@example.com"
+        "name": "John Doe",
+        "email": "john@example.com"
     }
 }
 ```
@@ -268,15 +270,23 @@ Authorization: Bearer <token>
 
 ---
 
-### 📖 Books Endpoints (Sab JWT protected hain 🔒)
+### 📖 Books Endpoints (All JWT protected 🔒)
 
-#### 1. All Books — List with Search & Pagination
+#### 1. Get All Books — with Search & Pagination
 
 ```
 GET /api/books
 GET /api/books?search=harry
 GET /api/books?search=rowling&per_page=5&page=2
 ```
+
+**Query Parameters:**
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| search | string | No | Search by title or author |
+| per_page | integer | No | Books per page (default: 10) |
+| page | integer | No | Page number (default: 1) |
 
 **Success Response (200):**
 ```json
@@ -304,7 +314,7 @@ GET /api/books?search=rowling&per_page=5&page=2
 
 ---
 
-#### 2. Add Book
+#### 2. Add Book 🔒
 
 ```
 POST /api/books
@@ -312,26 +322,33 @@ Content-Type: multipart/form-data
 ```
 
 **Request Body (form-data):**
+
 | Field | Type | Required |
 |-------|------|----------|
 | title | string | ✅ Yes |
 | author | string | ✅ Yes |
 | price | number | ✅ Yes |
 | published_date | date (YYYY-MM-DD) | ✅ Yes |
-| cover_image | file (jpg/png) | ❌ Optional |
+| cover_image | file (jpg/png, max 2MB) | ❌ Optional |
 
 **Success Response (201):**
 ```json
 {
     "success": true,
     "message": "Book added successfully.",
-    "data": { ... }
+    "data": {
+        "id": 1,
+        "title": "Harry Potter",
+        "author": "J.K. Rowling",
+        "price": 299.99,
+        "published_date": "1997-06-26"
+    }
 }
 ```
 
 ---
 
-#### 3. Single Book
+#### 3. Get Single Book 🔒
 
 ```
 GET /api/books/{id}
@@ -353,17 +370,18 @@ GET /api/books/{id}
 
 ---
 
-#### 4. Update Book
+#### 4. Update Book 🔒
 
 ```
 PUT /api/books/{id}
-Content-Type: multipart/form-data
 ```
 
-**Request Body:** (sirf woh fields jo update karne hain)
-```
-title=Harry Potter Updated
-price=349.99
+**Request Body (JSON or form-data):**
+```json
+{
+    "title": "Harry Potter and the Philosopher's Stone",
+    "price": 349.99
+}
 ```
 
 **Success Response (200):**
@@ -377,7 +395,7 @@ price=349.99
 
 ---
 
-#### 5. Delete Book (Soft Delete)
+#### 5. Delete Book (Soft Delete) 🔒
 
 ```
 DELETE /api/books/{id}
@@ -391,7 +409,7 @@ DELETE /api/books/{id}
 }
 ```
 
-> **Note:** Book actually delete nahi hoti — `_deleted = 1` ho jaata hai. Isliye data safe rehta hai.
+> **Note:** The book is not permanently deleted. The `_deleted` flag is set to `1`, keeping the data safe in the database.
 
 ---
 
@@ -428,7 +446,7 @@ DELETE /api/books/{id}
 
 ## 📮 Postman Collection
 
-Postman mein import karne ke liye neeche diya gaya JSON copy karo aur **Postman → Import → Raw Text** mein paste karo:
+Copy the JSON below and import it in Postman via **Import → Raw Text**:
 
 ```json
 {
@@ -437,14 +455,8 @@ Postman mein import karne ke liye neeche diya gaya JSON copy karo aur **Postman 
         "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
     },
     "variable": [
-        {
-            "key": "base_url",
-            "value": "http://127.0.0.1:8000/api"
-        },
-        {
-            "key": "token",
-            "value": ""
-        }
+        { "key": "base_url", "value": "http://127.0.0.1:8000/api" },
+        { "key": "token", "value": "" }
     ],
     "item": [
         {
@@ -455,11 +467,11 @@ Postman mein import karne ke liye neeche diya gaya JSON copy karo aur **Postman 
                     "request": {
                         "method": "POST",
                         "url": "{{base_url}}/auth/register",
-                        "header": [{"key": "Accept", "value": "application/json"}],
+                        "header": [{ "key": "Accept", "value": "application/json" }],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"name\":\"Ravi Dhiman\",\"email\":\"ravi@example.com\",\"password\":\"password123\"}",
-                            "options": {"raw": {"language": "json"}}
+                            "raw": "{\"name\":\"John Doe\",\"email\":\"john@example.com\",\"password\":\"password123\"}",
+                            "options": { "raw": { "language": "json" } }
                         }
                     }
                 },
@@ -477,11 +489,11 @@ Postman mein import karne ke liye neeche diya gaya JSON copy karo aur **Postman 
                     "request": {
                         "method": "POST",
                         "url": "{{base_url}}/auth/login",
-                        "header": [{"key": "Accept", "value": "application/json"}],
+                        "header": [{ "key": "Accept", "value": "application/json" }],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\"email\":\"ravi@example.com\",\"password\":\"password123\"}",
-                            "options": {"raw": {"language": "json"}}
+                            "raw": "{\"email\":\"john@example.com\",\"password\":\"password123\"}",
+                            "options": { "raw": { "language": "json" } }
                         }
                     }
                 },
@@ -491,8 +503,8 @@ Postman mein import karne ke liye neeche diya gaya JSON copy karo aur **Postman 
                         "method": "GET",
                         "url": "{{base_url}}/auth/profile",
                         "header": [
-                            {"key": "Accept", "value": "application/json"},
-                            {"key": "Authorization", "value": "Bearer {{token}}"}
+                            { "key": "Accept", "value": "application/json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
                         ]
                     }
                 },
@@ -502,8 +514,8 @@ Postman mein import karne ke liye neeche diya gaya JSON copy karo aur **Postman 
                         "method": "POST",
                         "url": "{{base_url}}/auth/logout",
                         "header": [
-                            {"key": "Accept", "value": "application/json"},
-                            {"key": "Authorization", "value": "Bearer {{token}}"}
+                            { "key": "Accept", "value": "application/json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
                         ]
                     }
                 }
@@ -519,14 +531,14 @@ Postman mein import karne ke liye neeche diya gaya JSON copy karo aur **Postman 
                         "url": {
                             "raw": "{{base_url}}/books?search=&per_page=10&page=1",
                             "query": [
-                                {"key": "search", "value": ""},
-                                {"key": "per_page", "value": "10"},
-                                {"key": "page", "value": "1"}
+                                { "key": "search", "value": "" },
+                                { "key": "per_page", "value": "10" },
+                                { "key": "page", "value": "1" }
                             ]
                         },
                         "header": [
-                            {"key": "Accept", "value": "application/json"},
-                            {"key": "Authorization", "value": "Bearer {{token}}"}
+                            { "key": "Accept", "value": "application/json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
                         ]
                     }
                 },
@@ -536,17 +548,17 @@ Postman mein import karne ke liye neeche diya gaya JSON copy karo aur **Postman 
                         "method": "POST",
                         "url": "{{base_url}}/books",
                         "header": [
-                            {"key": "Accept", "value": "application/json"},
-                            {"key": "Authorization", "value": "Bearer {{token}}"}
+                            { "key": "Accept", "value": "application/json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
                         ],
                         "body": {
                             "mode": "formdata",
                             "formdata": [
-                                {"key": "title", "value": "Harry Potter", "type": "text"},
-                                {"key": "author", "value": "J.K. Rowling", "type": "text"},
-                                {"key": "price", "value": "299.99", "type": "text"},
-                                {"key": "published_date", "value": "1997-06-26", "type": "text"},
-                                {"key": "cover_image", "type": "file", "src": ""}
+                                { "key": "title", "value": "Harry Potter", "type": "text" },
+                                { "key": "author", "value": "J.K. Rowling", "type": "text" },
+                                { "key": "price", "value": "299.99", "type": "text" },
+                                { "key": "published_date", "value": "1997-06-26", "type": "text" },
+                                { "key": "cover_image", "type": "file", "src": "" }
                             ]
                         }
                     }
@@ -557,8 +569,8 @@ Postman mein import karne ke liye neeche diya gaya JSON copy karo aur **Postman 
                         "method": "GET",
                         "url": "{{base_url}}/books/1",
                         "header": [
-                            {"key": "Accept", "value": "application/json"},
-                            {"key": "Authorization", "value": "Bearer {{token}}"}
+                            { "key": "Accept", "value": "application/json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
                         ]
                     }
                 },
@@ -568,13 +580,13 @@ Postman mein import karne ke liye neeche diya gaya JSON copy karo aur **Postman 
                         "method": "PUT",
                         "url": "{{base_url}}/books/1",
                         "header": [
-                            {"key": "Accept", "value": "application/json"},
-                            {"key": "Authorization", "value": "Bearer {{token}}"}
+                            { "key": "Accept", "value": "application/json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
                         ],
                         "body": {
                             "mode": "raw",
                             "raw": "{\"title\":\"Harry Potter Updated\",\"price\":\"349.99\"}",
-                            "options": {"raw": {"language": "json"}}
+                            "options": { "raw": { "language": "json" } }
                         }
                     }
                 },
@@ -584,8 +596,8 @@ Postman mein import karne ke liye neeche diya gaya JSON copy karo aur **Postman 
                         "method": "DELETE",
                         "url": "{{base_url}}/books/1",
                         "header": [
-                            {"key": "Accept", "value": "application/json"},
-                            {"key": "Authorization", "value": "Bearer {{token}}"}
+                            { "key": "Accept", "value": "application/json" },
+                            { "key": "Authorization", "value": "Bearer {{token}}" }
                         ]
                     }
                 }
@@ -595,18 +607,18 @@ Postman mein import karne ke liye neeche diya gaya JSON copy karo aur **Postman 
 }
 ```
 
-### Postman mein Token Auto-Set kaise hoga?
+### How Token Auto-Save Works in Postman
 
-**Login** request mein ek **Test Script** add hai jo automatically token save kar leta hai:
-1. `Login` request chalao
-2. Token automatically `{{token}}` variable mein save ho jaayega
-3. Baaki saari requests mein `Bearer {{token}}` automatically lag jaayega
+The **Login** request includes a test script that automatically saves the token:
+1. Run the `Login` request
+2. Token is automatically saved to the `{{token}}` variable
+3. All other protected requests will use `Bearer {{token}}` automatically
 
 ---
 
 ## 🌐 Web Interface
 
-Browser mein open karo: **http://127.0.0.1:8000**
+Open in browser: **http://127.0.0.1:8000**
 
 | Page | URL |
 |------|-----|
@@ -621,25 +633,29 @@ Browser mein open karo: **http://127.0.0.1:8000**
 ## 🗃️ Database Schema
 
 ### `users` table
+
 | Column | Type | Description |
 |--------|------|-------------|
 | id | INT (PK) | Auto increment |
-| name | VARCHAR | User ka naam |
+| name | VARCHAR | User's full name |
 | email | VARCHAR (unique) | Email address |
-| password | VARCHAR | Hashed password |
-| timestamps | DATETIME | created_at, updated_at |
+| password | VARCHAR | Bcrypt hashed password |
+| created_at | DATETIME | Record creation time |
+| updated_at | DATETIME | Record update time |
 
 ### `books` table
+
 | Column | Type | Description |
 |--------|------|-------------|
 | id | INT (PK) | Auto increment |
-| title | VARCHAR | Book ka naam |
-| author | VARCHAR | Likhne wale ka naam |
-| cover_image | VARCHAR | Image path (nullable) |
-| price | DECIMAL(10,2) | Book ki price |
-| published_date | DATE | Publish hone ki date |
-| _deleted | BOOLEAN | 0=active, 1=soft deleted |
-| timestamps | DATETIME | created_at, updated_at |
+| title | VARCHAR | Book title |
+| author | VARCHAR | Author name |
+| cover_image | VARCHAR | Image file path (nullable) |
+| price | DECIMAL(10,2) | Book price |
+| published_date | DATE | Publication date |
+| _deleted | BOOLEAN | 0 = active, 1 = soft deleted |
+| created_at | DATETIME | Record creation time |
+| updated_at | DATETIME | Record update time |
 
 ---
 
@@ -648,13 +664,19 @@ Browser mein open karo: **http://127.0.0.1:8000**
 - [x] JWT Authentication (Register, Login, Profile, Logout)
 - [x] Books CRUD (Create, Read, Update, Delete)
 - [x] Soft Delete (`_deleted` flag)
-- [x] Search (title aur author se)
+- [x] Search (by title and author)
 - [x] Pagination
 - [x] Input Validation
 - [x] SQL Injection Prevention (Laravel Eloquent ORM)
 - [x] Password Hashing (bcrypt)
 - [x] JSON Responses
-- [x] JWT Middleware
+- [x] JWT Middleware for protected routes
 - [x] Web Interface (Blade + Bootstrap 5)
 - [x] README Documentation
 - [x] Postman Collection
+
+---
+
+## 📄 License
+
+This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
